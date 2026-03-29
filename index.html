@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elixir Consultants UK | Engineering Excellence</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --elixir-blue: #1a6dff;
+            --elixir-dark: #0a0a0a;
+            --elixir-grey: #666;
+        }
+
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #fff; 
+            color: #000; 
+            overflow-x: hidden; 
+        }
+
+        /* --- TOP UTILITY BAR --- */
+        .top-bar {
+            background-color: #000;
+            padding: 8px 0;
+            font-size: 13px;
+        }
+        .top-bar a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 20px;
+            opacity: 0.8;
+            transition: 0.3s;
+        }
+        .top-bar a:hover { opacity: 1; }
+
+        /* --- NAVBAR & MEGA MENU --- */
+        .navbar { 
+            background-color: #fff !important; 
+            padding: 15px 0; 
+            border-bottom: 1px solid #eee;
+        }
+        .navbar-brand { line-height: 1; }
+        .sidara-tag { 
+            font-size: 10px; 
+            display: block; 
+            font-weight: 400; 
+            color: var(--elixir-grey); 
+            letter-spacing: 1px;
+        }
+        
+        .nav-link { 
+            color: #000 !important; 
+            font-weight: 600; 
+            font-size: 15px; 
+        }
+
+        .navbar .dropdown-static { position: static !important; }
+        
+        .navbar .mega-menu {
+            width: 100%;
+            left: 0;
+            right: 0;
+            background-color: #fff;
+            border-top: 1px solid #eee;
+            border-bottom: 3px solid #000;
+            border-radius: 0;
+            padding: 50px 0;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            display: none; /* Controlled by hover/bootstrap */
+        }
+
+        .dropdown:hover .mega-menu { display: block; }
+
+        .mega-menu-column-title {
+            font-weight: 800;
+            font-size: 18px;
+            color: #000;
+            margin-bottom: 20px;
+            display: block;
+            border-bottom: 2px solid #000;
+            width: fit-content;
+            padding-bottom: 5px;
+        }
+
+        .mega-menu-sub-title {
+            font-weight: 700;
+            font-size: 12px;
+            text-transform: uppercase;
+            color: var(--elixir-grey);
+            margin-top: 15px;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .mega-menu-link {
+            display: block;
+            padding: 5px 0;
+            color: #333;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .mega-menu-link:hover { color: var(--elixir-blue); padding-left: 5px; }
+
+        /* --- HERO SECTION --- */
+        .hero-left { 
+            background: linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.7)), 
+                        url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=1200');
+            background-size: cover;
+            background-position: center;
+            padding: 8%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 85vh;
+        }
+
+        .hero-title { 
+            font-size: 4.5rem; 
+            font-weight: 800; 
+            line-height: 1; 
+            margin-bottom: 30px; 
+            letter-spacing: -2px;
+        }
+
+        /* --- TEXT ROTATION --- */
+        .rotating-text-wrapper {
+            height: 100px;
+            overflow: hidden;
+            position: relative;
+        }
+        .rotating-sentence {
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: var(--elixir-blue);
+            position: absolute;
+            width: 100%;
+            opacity: 0;
+            animation: rotateText 12s infinite linear;
+        }
+        .rotating-sentence:nth-child(1) { animation-delay: 0s; }
+        .rotating-sentence:nth-child(2) { animation-delay: 4s; }
+        .rotating-sentence:nth-child(3) { animation-delay: 8s; }
+
+        @keyframes rotateText {
+            0% { opacity: 0; transform: translateY(20px); }
+            5% { opacity: 1; transform: translateY(0); }
+            30% { opacity: 1; transform: translateY(0); }
+            35% { opacity: 0; transform: translateY(-20px); }
+            100% { opacity: 0; }
+        }
+
+        /* --- SIDEBAR NEWS & ACHIEVEMENTS --- */
+        .hero-right { background-color: var(--elixir-dark); padding: 6% 5%; color: #fff; }
+        .news-header { font-size: 12px; letter-spacing: 1px; font-weight: 700; margin-bottom: 25px; }
+        .news-item { 
+            border-bottom: 1px solid #222; 
+            padding: 25px 0; 
+            display: block; 
+            text-decoration: none; 
+            color: #fff; 
+            transition: 0.3s;
+        }
+        .news-item:hover { color: var(--elixir-blue); }
+        .news-title { font-size: 1.2rem; font-weight: 500; margin-bottom: 5px; }
+        .news-category { font-size: 12px; color: #666; }
+        .bi-arrow-right, .bi-check-circle-fill { float: right; font-size: 1.2rem; }
+        .divider { border-top: 1px solid #333; margin: 40px 0; }
+
+        .btn-contact { 
+            background-color: var(--elixir-blue); 
+            color: #fff; 
+            border-radius: 50px; 
+            padding: 10px 28px; 
+            font-weight: 600;
+            border: none;
+        }
+
+        @media (max-width: 991px) {
+            .hero-title { font-size: 3rem; }
+            .hero-left { min-height: 500px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar d-none d-lg-block">
+        <div class="container-fluid px-4 d-flex justify-content-end align-items-center">
+            <a href="#">Careers</a>
+            <a href="#">Sustainability</a>
+            <a href="#">Investors</a>
+            <a href="#" class="ms-4 fw-bold">EN <i class="bi bi-chevron-down small"></i></a>
+        </div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand" href="#">
+                <span class="fw-bold fs-2">elixir.</span>
+                <span class="sidara-tag">CONSULTANTS UK</span>
+            </a>
+            
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link px-3" href="#">Our company</a></li>
+                    
+                    <li class="nav-item dropdown dropdown-static">
+                        <a class="nav-link px-3 dropdown-toggle" href="#" role="button">Our solutions</a>
+                        <div class="dropdown-menu mega-menu">
+                            <div class="container">
+                                <div class="row">
+                                    <div class="col-lg-4 border-end">
+                                        <span class="mega-menu-column-title">Engineering Excellence</span>
+                                        <div class="row">
+                                            <div class="col-6">
+                                                <span class="mega-menu-sub-title">Disciplines</span>
+                                                <a class="mega-menu-link" href="#">Process Engineering</a>
+                                                <a class="mega-menu-link" href="#">Mechanical & Piping</a>
+                                                <a class="mega-menu-link" href="#">Electrical & ICA</a>
+                                            </div>
+                                            <div class="col-6">
+                                                <span class="mega-menu-sub-title">Specialist</span>
+                                                <a class="mega-menu-link" href="#">CFD Analysis</a>
+                                                <a class="mega-menu-link" href="#">Stress Modelling</a>
+                                                <a class="mega-menu-link" href="#">Safety Engineering</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 border-end ps-lg-5">
+                                        <span class="mega-menu-column-title">Energy Sector</span>
+                                        <div class="row">
+                                            <div class="col-6">
+                                                <span class="mega-menu-sub-title">Traditional</span>
+                                                <a class="mega-menu-link" href="#">Upstream Oil</a>
+                                                <a class="mega-menu-link" href="#">Gas Processing</a>
+                                                <a class="mega-menu-link" href="#">Refining</a>
+                                            </div>
+                                            <div class="col-6">
+                                                <span class="mega-menu-sub-title">New Energy</span>
+                                                <a class="mega-menu-link" href="#">Hydrogen Storage</a>
+                                                <a class="mega-menu-link" href="#">Carbon Capture</a>
+                                                <a class="mega-menu-link" href="#">Waste to Energy</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 ps-lg-5">
+                                        <span class="mega-menu-column-title">Project Services</span>
+                                        <span class="mega-menu-sub-title">Management</span>
+                                        <a class="mega-menu-link" href="#">EPCm Delivery</a>
+                                        <a class="mega-menu-link" href="#">Risk Mitigation</a>
+                                        <a class="mega-menu-link" href="#">Cost Control</a>
+                                        <div class="mt-4 p-3 bg-light rounded">
+                                            <p class="small mb-0"><strong>Need a bespoke solution?</strong> Contact our technical team for a consultation.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="nav-item"><a class="nav-link px-3" href="#">Our markets</a></li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <a href="#" class="me-3 text-dark fs-5"><i class="bi bi-search"></i></a>
+                    <button class="btn btn-contact">Contact us</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+  <style>
+    /* --- CUSTOM ELIXIR BRANDING --- */
+    .hero-left-elixir { 
+        /* Light background with a subtle overlay for readability */
+        background: linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.7)), 
+                    url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=1200');
+        background-size: cover;
+        background-position: center;
+        padding: 8% 8%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        color: #000; /* Dark text for light background */
+    }
+
+    .hero-title-elixir { 
+        font-size: 4rem; 
+        font-weight: 800; 
+        line-height: 1.1; 
+        margin-bottom: 20px; 
+        color: #000;
+    }
+
+    /* --- TEXT ROTATION ANIMATION --- */
+    .rotating-text-wrapper {
+        height: 80px; /* Fixed height to prevent layout jump */
+        overflow: hidden;
+        position: relative;
+    }
+
+    .rotating-sentence {
+        font-size: 1.4rem;
+        font-weight: 500;
+        color: #1a6dff; /* Brand blue */
+        position: absolute;
+        width: 100%;
+        opacity: 0;
+        animation: rotateText 12s infinite linear;
+    }
+
+    /* Timing: 12s total / 3 sentences = 4s each */
+    .rotating-sentence:nth-child(1) { animation-delay: 0s; }
+    .rotating-sentence:nth-child(2) { animation-delay: 4s; }
+    .rotating-sentence:nth-child(3) { animation-delay: 8s; }
+
+    @keyframes rotateText {
+        0% { opacity: 0; transform: translateY(20px); }
+        5% { opacity: 1; transform: translateY(0); }
+        30% { opacity: 1; transform: translateY(0); }
+        35% { opacity: 0; transform: translateY(-20px); }
+        100% { opacity: 0; }
+    }
+
+    /* --- RIGHT SIDE REFINEMENT --- */
+    .hero-right-dark { background-color: #0a0a0a; padding: 6% 5%; }
+    .section-divider { border-top: 1px solid #333; margin: 40px 0; }
+</style>
+
+<div class="container-fluid p-0">
+    <div class="row g-0 min-vh-100">
+        
+        <div class="col-lg-7 hero-left-elixir">
+            <h1 class="hero-title-elixir">Welcome to <br>Elixir Consultants UK</h1>
+            
+            <div class="rotating-text-wrapper mt-3">
+                <div class="rotating-sentence">Engineering Solution Provider with Excellence, Innovative and Sustainable manner</div>
+                <div class="rotating-sentence">ONE-STOP-SHOP Solution Based on available Expertise in Energy Sector</div>
+                <div class="rotating-sentence">Managing Risk and Delivering Value</div>
+            </div>
+
+            <div class="mt-5">
+                <a href="#" class="btn btn-outline-dark px-4 py-2 rounded-pill fw-bold">Learn More &nbsp; <i class="bi bi-arrow-right"></i></a>
+            </div>
+        </div>
+
+        <div class="col-lg-5 hero-right-dark">
+            
+            <div class="news-header text-primary mb-4">NEWS (New Projects Awarded)</div>
+            
+            <a href="#" class="news-item">
+                <i class="bi bi-arrow-right"></i>
+                <div class="news-title">FEED Study awarded for North Sea Carbon Pipeline</div>
+                <div class="news-category">Energy Transition / UK</div>
+            </a>
+
+            <a href="#" class="news-item">
+                <i class="bi bi-arrow-right"></i>
+                <div class="news-title">Major EPCm Framework Agreement Signed</div>
+                <div class="news-category">Infrastructure / International</div>
+            </a>
+
+               <a href="#" class="news-item">
+                <i class="bi bi-arrow-right"></i>
+                <div class="news-title">Major EPCm Framework Agreement Signed</div>
+                <div class="news-category">Infrastructure / International</div>
+            </a>
+
+               <a href="#" class="news-item">
+                <i class="bi bi-arrow-right"></i>
+                <div class="news-title">Major EPCm Framework Agreement Signed</div>
+                <div class="news-category">Infrastructure / International</div>
+            </a>
+
+
+        </div>
+
+    </div>
+</div>
+
+    <style>
+    .markets-section {
+        background-color: #fff;
+        padding: 80px 0;
+        color: #000;
+    }
+
+    .market-heading {
+        font-weight: 700;
+        font-size: 2.8rem;
+        line-height: 1.2;
+        max-width: 900px;
+        margin-bottom: 50px;
+    }
+
+    .market-link-underline {
+        text-decoration: underline;
+        font-weight: 600;
+        font-size: 14px;
+        margin-bottom: 20px;
+        display: block;
+    }
+
+    /* Card Styling */
+    .market-card {
+        position: relative;
+        margin-bottom: 30px;
+        cursor: pointer;
+        transition: transform 0.3s ease;
+        text-decoration: none;
+        display: block;
+        color: inherit;
+    }
+
+    .market-card:hover {
+        transform: translateY(-5px);
+    }
+
+    /* The colorful background image container */
+    .market-bg {
+        height: 120px;
+        width: 100%;
+        background-size: cover;
+        background-position: center;
+    }
+
+    /* The white box overlay */
+    .market-content {
+        background: #fff;
+        padding: 25px;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 92%; /* Leaves a bit of the image visible on the right */
+        height: 80%; /* Leaves image visible at bottom */
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 5px 5px 15px rgba(0,0,0,0.05);
+    }
+
+    .market-title {
+        font-weight: 700;
+        font-size: 1.1rem;
+        margin: 0;
+    }
+
+    .market-arrow {
+        font-size: 1.2rem;
+    }
+</style>
+
+<section class="markets-section">
+    <div class="container px-4">
+        
+        <span class="market-link-underline">Our markets</span>
+        <h2 class="market-heading">We design, optimise and decarbonise industrial assets across a range of markets.</h2>
+
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            
+            <div class="col">
+                <a href="#" class="market-card">
+                    <div class="market-bg" style="background-image: url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=400');"></div>
+                    <div class="market-content">
+                        <h4 class="market-title">Oil and Gas</h4>
+                        <span class="market-arrow">&rarr;</span>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col">
+                <a href="#" class="market-card">
+                    <div class="market-bg" style="background-image: url('https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?q=80&w=400');"></div>
+                    <div class="market-content">
+                        <h4 class="market-title">Carbon Capture</h4>
+                        <span class="market-arrow">&rarr;</span>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col">
+                <a href="#" class="market-card">
+                    <div class="market-bg" style="background-image: url('https://images.unsplash.com/photo-1558449028-b53a39d100fc?q=80&w=400');"></div>
+                    <div class="market-content">
+                        <h4 class="market-title">Hydrogen</h4>
+                        <span class="market-arrow">&rarr;</span>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col">
+                <a href="#" class="market-card">
+                    <div class="market-bg" style="background-image: url('https://images.unsplash.com/photo-1466611653911-954ff21b6748?q=80&w=400');"></div>
+                    <div class="market-content">
+                        <h4 class="market-title">Power</h4>
+                        <span class="market-arrow">&rarr;</span>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col">
+                <a href="#" class="market-card">
+                    <div class="market-bg" style="background-image: url('https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?q=80&w=400');"></div>
+                    <div class="market-content">
+                        <h4 class="market-title">Renewables</h4>
+                        <span class="market-arrow">&rarr;</span>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col">
+                <a href="#" class="market-card">
+                    <div class="market-bg" style="background-image: url('https://images.unsplash.com/photo-1532187875462-be93853b6b71?q=80&w=400');"></div>
+                    <div class="market-content">
+                        <h4 class="market-title">Chemicals</h4>
+                        <span class="market-arrow">&rarr;</span>
+                    </div>
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+<style>
+    .case-studies-section {
+        /* This creates the 50/50 black and white split background */
+        background: linear-gradient(to bottom, #000 65%, #fff 65%);
+        padding: 80px 0 120px 0;
+    }
+
+    .section-label {
+        color: #fff;
+        text-decoration: underline;
+        font-weight: 600;
+        font-size: 14px;
+        margin-bottom: 20px;
+        display: block;
+    }
+
+    .case-heading {
+        color: #fff;
+        font-weight: 700;
+        font-size: 2.8rem;
+        line-height: 1.2;
+        max-width: 850px;
+        margin-bottom: 60px;
+    }
+
+    /* Card Styling */
+    .case-card {
+        background-color: #1a1a1a; /* Dark border effect */
+        padding: 15px;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.3s ease;
+        text-decoration: none;
+        color: #000;
+    }
+
+    .case-card:hover {
+        transform: translateY(-10px);
+    }
+
+    .case-img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+    }
+
+    .case-body {
+        background-color: #fff;
+        padding: 30px;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .case-title {
+        font-weight: 700;
+        font-size: 1.25rem;
+        line-height: 1.4;
+        margin-bottom: 40px;
+    }
+
+    .case-arrow {
+        align-self: flex-end;
+        font-size: 1.2rem;
+    }
+
+    @media (max-width: 768px) {
+        .case-studies-section {
+            background: #000; /* On mobile, keep it dark for better flow */
+            padding-bottom: 60px;
+        }
+        .case-heading { font-size: 2rem; }
+    }
+</style>
+
+<section class="case-studies-section">
+    <div class="container px-4">
+        
+        <span class="section-label">Case studies</span>
+        <h2 class="case-heading">See how we are solving some of the world's most critical and complex challenges.</h2>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <a href="#" class="case-card">
+                    <img src="https://images.unsplash.com/photo-1516937941344-00b4e0337589?q=80&w=600" alt="Offshore" class="case-img">
+                    <div class="case-body">
+                        <h4 class="case-title">Integrated offshore solutions for one of Brazil's largest oil fields</h4>
+                        <span class="case-arrow">&rarr;</span>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-md-4">
+                <a href="#" class="case-card">
+                    <img src="https://images.unsplash.com/photo-1496307653780-42ee777d4833?q=80&w=600" alt="Upgrade" class="case-img">
+                    <div class="case-body">
+                        <h4 class="case-title">Complex brownfield flare system upgrade for a major operator</h4>
+                        <span class="case-arrow">&rarr;</span>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-md-4">
+                <a href="#" class="case-card">
+                    <img src="https://images.unsplash.com/photo-1449156059431-787c5d7139b8?q=80&w=600" alt="Hydrogen" class="case-img">
+                    <div class="case-body">
+                        <h4 class="case-title">Designing one of the UK's largest low carbon hydrogen production plants</h4>
+                        <span class="case-arrow">&rarr;</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+    </div>
+</section>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
